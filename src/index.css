@@ -1,0 +1,324 @@
+@import './theme.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.bg-nirghos-gradient {
+  background: var(--brand-gradient);
+}
+
+.bg-nirghos-gradient-hover:hover {
+  background: var(--brand-gradient-hover);
+}
+
+.text-nirghos-gradient {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Glassmorphic & Glow utilities */
+.glass-navy {
+  background: rgba(11, 25, 44, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-white {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.glow-brand {
+  box-shadow: 0 0 50px -10px rgb(var(--brand-primary-rgb)/0.25);
+}
+
+.glow-navy {
+  box-shadow: 0 20px 50px -15px rgba(11, 25, 44, 0.35);
+}
+
+.glow-card {
+  box-shadow: 0 10px 30px -10px rgb(var(--brand-primary-rgb)/0.12), 0 2px 8px -2px rgba(11, 25, 44, 0.04);
+}
+
+/* Geometric pattern */
+.bg-grid-pattern {
+  background-image: radial-gradient(rgb(var(--brand-light-rgb)/0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-dot-white {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Animated gradient border shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-badge {
+  background: linear-gradient(90deg, rgb(var(--brand-primary-rgb)/0.1) 0%, rgb(var(--brand-light-rgb)/0.3) 50%, rgb(var(--brand-primary-rgb)/0.1) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite linear;
+}
+
+/* Float animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Continuous right-to-left marquee animation */
+@keyframes marquee-rtl {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 55s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-rtl:hover {
+  animation-play-state: paused;
+}
+
+/* 5-second Solution Tab Progress Indicator */
+@keyframes solution-progress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.animate-solution-progress {
+  animation: solution-progress 5s linear forwards;
+}
+
+/* Continuous 360-degree circular orbit animations for statistics dots */
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-orbit-1 {
+  animation: orbit-cw 9s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.animate-orbit-2 {
+  animation: orbit-ccw 11s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.animate-orbit-3 {
+  animation: orbit-cw 10s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.animate-orbit-4 {
+  animation: orbit-ccw 12s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* ========================================================================= */
+/* VASY.AI-GRADE MODERN HIGH-TECH ANIMATIONS & MICRO-INTERACTIONS            */
+/* ========================================================================= */
+
+/* 1. Multi-Phase Floating Badges */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.6deg);
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translateY(-4px) rotate(-0.6deg);
+  }
+  50% {
+    transform: translateY(6px) rotate(0.3deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 5.2s ease-in-out infinite 1.2s;
+  will-change: transform;
+}
+
+/* 2. Moving Laser Scan Beam (CCTV / Telemetry Screen) */
+@keyframes laser-scan {
+  0% {
+    top: 2%;
+    opacity: 0.15;
+  }
+  50% {
+    top: 92%;
+    opacity: 0.9;
+  }
+  100% {
+    top: 2%;
+    opacity: 0.15;
+  }
+}
+
+.animate-laser-scan {
+  animation: laser-scan 3.6s ease-in-out infinite;
+  will-change: top, opacity;
+}
+
+/* 3. Flowing SVG Data Streams (Particle / Dash Flow along Connectors) */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 6 5;
+  animation: dash-flow 1.8s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+/* 4. Pulsating Neon Node Glow */
+@keyframes pulse-glow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+    filter: drop-shadow(0 0 6px rgb(var(--brand-primary-rgb)/0.6));
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+    filter: drop-shadow(0 0 16px rgb(var(--brand-electric-rgb)/0.95));
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.8s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+/* 5. Throughput Wave Chart Pulse */
+@keyframes wave-pulse {
+  0%, 100% {
+    transform: scaleY(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scaleY(1.06);
+    opacity: 0.95;
+  }
+}
+
+.animate-wave-pulse {
+  animation: wave-pulse 3.2s ease-in-out infinite;
+  transform-origin: bottom;
+  will-change: transform, opacity;
+}
+
+/* 6. Card Hover Elevation & Diffused Glow */
+.hover-lift-glow {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-lift-glow:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -12px rgb(var(--brand-primary-rgb)/0.22), 0 0 0 1px rgb(var(--brand-primary-rgb)/0.35);
+}
+
+/* 7. Subtle Breathing Gradient Border */
+@keyframes border-breathe {
+  0%, 100% {
+    border-color: rgb(var(--brand-primary-rgb)/0.3);
+    box-shadow: 0 0 15px -3px rgb(var(--brand-primary-rgb)/0.15);
+  }
+  50% {
+    border-color: rgb(var(--brand-light-rgb)/0.7);
+    box-shadow: 0 0 25px 2px rgb(var(--brand-light-rgb)/0.3);
+  }
+}
+
+.animate-border-breathe {
+  animation: border-breathe 4s ease-in-out infinite;
+  will-change: border-color, box-shadow;
+}
+
+/* Section content swap (vasy-style tabs & sliders) */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.45s ease-out both;
+}
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-scaleUp {
+  animation: scaleUp 0.3s ease-out both;
+}
